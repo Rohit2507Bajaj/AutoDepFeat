@@ -80,26 +80,39 @@ The feature extraction process does not use the `Depression` target to construct
 5. Validate generated attributes.
 6. Export the enhanced dataset.
 
-## 8. Implementation
+## 8. Installation
 
-AutoDepFeat is implemented in Python using Jupyter Notebook and data-processing libraries.
+Download or clone the AutoDepFeat repository.
 
-The principal software functions include:
+Install the required Python libraries:
 
-- `extract_behavioral_triggers()`
-- `dfa_transition()`
-- `generate_dfa_path()`
-- `extract_dfa_features()`
-- `run_dfa_feature_extraction()`
+```bash
+pip install -r requirements.txt
+```
 
-Installation instructions, exact dependencies, and an executable demonstration will be finalized alongside the verified software release.
+### Running AutoDepFeat
 
-## 9. Output
+1. Obtain the Student Depression Dataset from its original source.
+2. Place `student_depression_dataset.csv` in the same directory as the notebook.
+3. Open `AutoDepFeat_Feature_Extraction.ipynb` in Jupyter Notebook.
+4. Select **Kernel → Restart & Run All**.
+5. Execute the complete feature extraction and validation workflow.
 
-The evaluated implementation produces an enhanced CSV dataset containing 27,901 records and 27 columns, including nine DFA-related columns.
+The notebook generates:
 
-The output supports subsequent machine learning experiments involving conventional classifiers and ensemble models.
+- `SoftwareX_DFA_Enhanced_Dataset.csv`: Enhanced dataset containing the original attributes and nine DFA-related columns.
+- `dfa_config.json`: Exported DFA state and transition configuration.
+- `AutoDepFeat_Validation_Report.csv`: Results of four software validation checks.
 
+The JSON configuration records the transition rules used by the notebook. The current implementation defines and executes these rules within Python rather than loading them dynamically from the JSON file.
+
+## 9. Expected Output
+
+For the evaluated dataset, the feature extraction process generates 27,901 records with 27 columns, including nine DFA-related attributes.
+
+The generated state distribution contains 23,245 records assigned to the Stressed state and 4,656 assigned to the Normal state.
+
+The state labels represent deterministic computational outcomes rather than clinical diagnoses.
 ## 10. Validation
 
 AutoDepFeat includes checks for:
