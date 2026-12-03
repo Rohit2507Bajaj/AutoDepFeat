@@ -1,283 +1,116 @@
 {
-    "software_name": "AutoDepFeat",
-    "version": "0.1.0",
-    "initial_state": "Normal",
-    "states": [
-        "Normal",
+  "software_name": "AutoDepFeat",
+  "output_features": [
+    "Sleep_Issue",
+    "Academic_Stress_Level",
+    "Social_Withdrawal",
+    "Emotional_State_Path",
+    "Physical_Symptom"
+  ],
+  "behavioural_rules": {
+    "Sleep Issues": {
+      "rule_type": "regex",
+      "patterns": [
+        "I don't sleep",
+        "can't sleep",
+        "barely sleep"
+      ],
+      "output": "Sleep_Issue",
+      "value_type": "binary"
+    },
+    "Academic Stress": {
+      "rule_type": "keyword",
+      "patterns": [
+        "exam",
+        "assignment",
+        "deadline",
+        "pressure"
+      ],
+      "output": "Academic_Stress_Level",
+      "value_type": "count"
+    },
+    "Social Withdrawal": {
+      "rule_type": "regex",
+      "patterns": [
+        "I avoid",
+        "don't talk",
+        "isolate myself"
+      ],
+      "output": "Social_Withdrawal",
+      "value_type": "binary"
+    },
+    "Mental State": {
+      "rule_type": "automata",
+      "patterns": [
+        "Happy",
         "Stressed",
-        "Depressed",
-        "Severe Depressed",
-        "Recovering"
-    ],
-    "triggers": [
-        "poor_sleep",
-        "academic_failure",
-        "social_isolation",
-        "recovery_action",
-        "seeks_help",
-        "continuous_support",
-        "high_academic_pressure",
-        "high_work_pressure",
-        "low_study_satisfaction",
-        "high_financial_stress"
-    ],
-    "transitions": [
-        {
-            "current_state": "Normal",
-            "trigger": "poor_sleep",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Normal",
-            "trigger": "academic_failure",
-            "next_state": "Normal"
-        },
-        {
-            "current_state": "Normal",
-            "trigger": "social_isolation",
-            "next_state": "Normal"
-        },
-        {
-            "current_state": "Normal",
-            "trigger": "recovery_action",
-            "next_state": "Normal"
-        },
-        {
-            "current_state": "Normal",
-            "trigger": "seeks_help",
-            "next_state": "Normal"
-        },
-        {
-            "current_state": "Normal",
-            "trigger": "continuous_support",
-            "next_state": "Normal"
-        },
-        {
-            "current_state": "Normal",
-            "trigger": "high_academic_pressure",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Normal",
-            "trigger": "high_work_pressure",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Normal",
-            "trigger": "low_study_satisfaction",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Normal",
-            "trigger": "high_financial_stress",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "poor_sleep",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "academic_failure",
-            "next_state": "Depressed"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "social_isolation",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "recovery_action",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "seeks_help",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "continuous_support",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "high_academic_pressure",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "high_work_pressure",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "low_study_satisfaction",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Stressed",
-            "trigger": "high_financial_stress",
-            "next_state": "Stressed"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "poor_sleep",
-            "next_state": "Depressed"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "academic_failure",
-            "next_state": "Depressed"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "social_isolation",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "recovery_action",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "seeks_help",
-            "next_state": "Depressed"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "continuous_support",
-            "next_state": "Depressed"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "high_academic_pressure",
-            "next_state": "Depressed"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "high_work_pressure",
-            "next_state": "Depressed"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "low_study_satisfaction",
-            "next_state": "Depressed"
-        },
-        {
-            "current_state": "Depressed",
-            "trigger": "high_financial_stress",
-            "next_state": "Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "poor_sleep",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "academic_failure",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "social_isolation",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "recovery_action",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "seeks_help",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "continuous_support",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "high_academic_pressure",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "high_work_pressure",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "low_study_satisfaction",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Severe Depressed",
-            "trigger": "high_financial_stress",
-            "next_state": "Severe Depressed"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "poor_sleep",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "academic_failure",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "social_isolation",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "recovery_action",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "seeks_help",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "continuous_support",
-            "next_state": "Normal"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "high_academic_pressure",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "high_work_pressure",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "low_study_satisfaction",
-            "next_state": "Recovering"
-        },
-        {
-            "current_state": "Recovering",
-            "trigger": "high_financial_stress",
-            "next_state": "Recovering"
-        }
-    ],
-    "trigger_thresholds": {
-        "high_academic_pressure": 4,
-        "high_work_pressure": 4,
-        "low_study_satisfaction": 2,
-        "high_financial_stress": 4,
-        "poor_sleep": "Less than 5 hours"
+        "Anxious",
+        "Depressed"
+      ],
+      "output": "Emotional_State_Path",
+      "value_type": "sequence"
+    },
+    "Physical Symptoms": {
+      "rule_type": "regex",
+      "patterns": [
+        "headache",
+        "fatigue",
+        "no energy"
+      ],
+      "output": "Physical_Symptom",
+      "value_type": "binary"
     }
+  },
+  "states": [
+    "Normal",
+    "Stressed",
+    "Anxious",
+    "Depressed",
+    "Severe Depressed",
+    "Seeking Help",
+    "Recovering"
+  ],
+  "initial_state": "Normal",
+  "triggers": [
+    "poor_sleep",
+    "academic_failure",
+    "social_isolation",
+    "recovery_action",
+    "seeks_help",
+    "continuous_support"
+  ],
+  "explicit_transitions": [
+    {
+      "current_state": "Normal",
+      "trigger": "poor_sleep",
+      "next_state": "Stressed"
+    },
+    {
+      "current_state": "Stressed",
+      "trigger": "academic_failure",
+      "next_state": "Depressed"
+    },
+    {
+      "current_state": "Depressed",
+      "trigger": "social_isolation",
+      "next_state": "Severe Depressed"
+    },
+    {
+      "current_state": "Depressed",
+      "trigger": "recovery_action",
+      "next_state": "Recovering"
+    },
+    {
+      "current_state": "Stressed",
+      "trigger": "seeks_help",
+      "next_state": "Recovering"
+    },
+    {
+      "current_state": "Recovering",
+      "trigger": "continuous_support",
+      "next_state": "Normal"
+    }
+  ],
+  "unspecified_transition_policy": "self_loop",
+  "text_inferred_trigger_order_is_temporal": false
 }
