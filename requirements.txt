@@ -1,4 +1,2 @@
-
-pandas
-numpy
-jupyter
+pandas>=2.0
+notebook>=7.0
